@@ -14,8 +14,8 @@ function [spectra, freqs, time_windows] = calculate_fft_spectrum(rr_interp, conf
     win = hann(window_length);
     
     % Spektrogramm 
-    % S = Kurzzeit-Fouriertransformation, F = Frequenzen, T = Zeiten, P = Leistungsspektrum
-    [~, freqs, time_windows, P] = spectrogram(rr_interp, win, noverlap, nfft, fs, 'power');
+    % S = Kurzzeit-Fouriertransformation, F = Frequenzen, T = Zeiten, P = Leistungsdichtespektrum (PSD, s^2/Hz)
+    [~, freqs, time_windows, P] = spectrogram(rr_interp, win, noverlap, nfft, fs, 'psd');
     
     % Die Toolbox liefert P als [Frequenz x Zeit]. 
     % Um bisherigen  Dimensionen [Zeit x Frequenz] beizubehalten, wird P transponiert.

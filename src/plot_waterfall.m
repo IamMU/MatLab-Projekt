@@ -20,7 +20,7 @@ function plot_waterfall(spectra, freqs, time_windows, config)
     % Waterfall Plot (X=Frequenzen, Y=Zeit, Z=Spektren)
     s_plot_scaled = sqrt(s_plot); 
     waterfall(f_plot, time_hours, s_plot_scaled);
-    zlabel('Wurzel der Spektralen Leistung (sqrt(s^2/Hz))');
+    zlabel('Wurzel der spektralen Leistungsdichte (s/\surdHz)');
     
     hold on;
     
@@ -56,7 +56,6 @@ function plot_waterfall(spectra, freqs, time_windows, config)
     title('Zeitliche Entwicklung des HRV-Spektrums (mit Bandmarkierungen)');
     xlabel('Frequenz (Hz)');
     ylabel('Zeit (Stunden)');
-    zlabel('Leistung (s^2/Hz)');
     
     saveas(gcf, fullfile(config.paths.results, 'waterfall_plot.png'));
 end
