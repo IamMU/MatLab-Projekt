@@ -31,7 +31,7 @@ mem_info = struct();
 
 %% --- Pipeline Ausführung mit Performance-Analyse ---
 
-% 1. Laden & Preprocessing
+% 1. Laden & Preprocessing (Laufzeit enthält Laden + Filtern)
 t_start = tic;
 [ecg_signal, fs, t] = load_ecg_data(config.paths.data);
 ecg_clean = preprocess_ecg(ecg_signal, fs, config);

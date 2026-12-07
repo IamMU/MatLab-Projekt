@@ -1,8 +1,7 @@
 % =======================================================================
 % Identifiziert die R-Zacken im EKG-Signal.
-% Nutzt einen robusten Schwellenwert basierend auf der Standardabweichung
-% des Signals, um unempfindlich gegenüber einzelnen, massiven
-% Bewegungsartefakten zu sein.
+% Nutzt einen globalen Schwellenwert basierend auf der Standardabweichung
+% des Signals und einen Mindestabstand zwischen den Herzschlägen.
 % =========================================================================
 function [r_peaks_val, r_peaks_loc] = detect_r_peaks(ecg_signal, fs)
     % Konstanten
@@ -15,8 +14,8 @@ function [r_peaks_val, r_peaks_loc] = detect_r_peaks(ecg_signal, fs)
     min_dist = round(MIN_RR_DIST_SEC * fs); 
     
     % Da das Signal im Preprocessing hochpassgefiltert wurde, schwankt es um 0.
-    % Das 2.5-fache der Standardabweichung ist ein exzellenter Filter für 
-    % saubere R-Zacken, der riesige Artefakte ignoriert.
+    % Globale Schwelle: R-Zacken ragen als Ausreißer über 2.5*Std heraus.
+    % Hinweis: Std ist nicht robust - starke Artefakte erhöhen die Schwelle.
     threshold = STD_MULTIPLIER * std(ecg_signal, 'omitnan');
     
     [r_peaks_val, r_peaks_loc] = findpeaks(ecg_signal, ...
